@@ -1,0 +1,317 @@
+/* Main Container - Centered */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Auth Card - The main white box */
+.auth-card {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  background: var(--bg-card);
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  height: 600px;
+  border: 1px solid var(--border-color);
+}
+
+.register-card-wide {
+  max-width: 1000px;
+  /* Bit wider for form */
+}
+
+/* === LEFT SIDE (GRAPHICS) === */
+.auth-left {
+  flex: 1;
+  background: linear-gradient(135deg, #2684ff 0%, #00d4ff 100%);
+  position: relative;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+  overflow: hidden;
+}
+
+/* Decorative Circles/Overlay */
+.auth-left::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.auth-left::after {
+  content: "";
+  position: absolute;
+  bottom: -50px;
+  left: -50px;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+}
+
+.graphic-content {
+  position: relative;
+  z-index: 2;
+}
+
+.company-branding {
+  position: absolute;
+  top: -60px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.welcome-text h1 {
+  font-size: 2.5rem;
+  margin: 10px 0;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.sub-welcome {
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.divider-line {
+  width: 40px;
+  height: 4px;
+  background: white;
+  margin: 20px 0;
+  border-radius: 2px;
+}
+
+.description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  max-width: 80%;
+}
+
+/* === RIGHT SIDE (FORM) === */
+.auth-right {
+  flex: 1;
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+/* Scrollable area for nice scrolling forms */
+.scrollable-right {
+  overflow-y: auto;
+}
+
+.login-form-container,
+.register-form-container {
+  padding: 50px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-right h2 {
+  color: #2684ff;
+  margin: 0 0 10px 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.form-subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+}
+
+/* Form Groups & Inputs */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.modern-input {
+  width: 100%;
+  padding: 12px 15px;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid transparent;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  color: white;
+  box-sizing: border-box;
+}
+
+.modern-input:focus {
+  outline: none;
+  background-color: var(--bg-input);
+  /* Keep it dark */
+  border-left-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.modern-input::placeholder {
+  color: #a0aec0;
+  /* Slightly brighter for better contrast */
+}
+
+/* Buttons */
+.btn-modern-submit {
+  width: 100%;
+  background-color: #2684ff;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 30px;
+  /* Pill shape */
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 10px;
+  box-shadow: 0 4px 10px rgba(38, 132, 255, 0.3);
+}
+
+.btn-modern-submit:hover:not(:disabled) {
+  background-color: #1a6fd6;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(38, 132, 255, 0.4);
+}
+
+/* Options (Checkbox/Links) */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.back-home-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #2684ff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  transition: all 0.3s;
+  width: fit-content;
+}
+
+.back-home-link:hover {
+  color: #1a6fd6;
+  transform: translateX(-5px);
+}
+
+.back-home-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  margin-right: 8px;
+}
+
+.forgot-link {
+  color: #2684ff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+.center-text {
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.section-header-small {
+  color: var(--primary-color);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 20px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 5px;
+}
+
+/* Error Message */
+.error-message {
+  background-color: #ffeaea;
+  color: #e74c3c;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  border-left: 3px solid #e74c3c;
+}
+
+.demo-hint-minimal {
+  margin-top: 20px;
+  text-align: center;
+  color: #aaa;
+  font-size: 0.8rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .auth-card {
+    flex-direction: column;
+    height: auto;
+    max-width: 500px;
+  }
+
+  .auth-left {
+    padding: 30px;
+    height: 200px;
+    /* Shrink graphics on mobile */
+  }
+
+  .auth-right {
+    height: auto;
+  }
+
+  .company-branding {
+    display: none;
+  }
+}

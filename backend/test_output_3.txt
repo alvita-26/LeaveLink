@@ -1,0 +1,18 @@
+Creating test database for alias 'default'...
+F
+======================================================================
+FAIL: test_dashboard_stats_access (student.tests.test_admin_dashboard.AdminDashboardStatsTest.test_dashboard_stats_access)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\lenovo\OneDrive\Desktop\Student_Leave_Management\backend\student\tests\test_admin_dashboard.py", line 69, in test_dashboard_stats_access
+    self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 403
+
+----------------------------------------------------------------------
+Ran 1 test in 1.299s
+
+FAILED (failures=1)
+Destroying test database for alias 'default'...
+Found 1 test(s).
+System check identified no issues (0 silenced).

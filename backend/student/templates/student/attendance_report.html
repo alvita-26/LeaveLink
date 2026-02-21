@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Attendance Summary Report</title>
+    <style>
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 20px;
+        }
+        .institution-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        .report-title {
+            font-size: 18px;
+            color: #7f8c8d;
+            margin: 10px 0 0 0;
+        }
+        .doc-info {
+            font-size: 12px;
+            color: #95a5a6;
+            margin-top: 5px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            background-color: #f8f9fa;
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+        .student-details {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .detail-item {
+            width: 50%;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .detail-label {
+            font-weight: bold;
+            color: #7f8c8d;
+        }
+        .summary-stats {
+            display: flex;
+            justify-content: space-between;
+            background-color: #ebf5fb;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .stat-box {
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2980b9;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #2c3e50;
+        }
+        .status-present {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .status-absent {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .leave-history-table {
+            background-color: #fef9e7;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: right;
+            font-size: 12px;
+            color: #95a5a6;
+        }
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="institution-name">College Management System</h1>
+        <p class="report-title">Student Attendance Summary Report</p>
+        <p class="doc-info">Generated Date: {{ generated_date|date:"F d, Y" }} | Academic Year: {{ academic_year }}</p>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Student Particulars</div>
+        <div class="student-details">
+            <div class="detail-item"><span class="detail-label">Name:</span> {{ student.user.get_full_name }}</div>
+            <div class="detail-item"><span class="detail-label">Reg Number:</span> {{ student.register_number }}</div>
+            <div class="detail-item"><span class="detail-label">Email:</span> {{ student.user.email }}</div>
+            <div class="detail-item"><span class="detail-label">Department:</span> {{ student.get_department_display }}</div>
+            <div class="detail-item"><span class="detail-label">Semester:</span> Semester {{ student.semester }}</div>
+            <div class="detail-item"><span class="detail-label">Parent Email:</span> {{ student.parent_email }}</div>
+        </div>
+
+        <div class="summary-stats">
+            <div class="stat-box">
+                <div class="stat-value">{{ summary.total_working_days }}</div>
+                <div class="stat-label">Total Days</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" style="color: #27ae60;">{{ summary.present_days }}</div>
+                <div class="stat-label">Present</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" style="color: #e74c3c;">{{ summary.absent_days }}</div>
+                <div class="stat-label">Absent</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">{{ summary.attendance_percentage }}%</div>
+                <div class="stat-label">Attendance</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Daily Attendance Logs</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Remarks / Leave Reason</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in attendance_records %}
+                <tr>
+                    <td>{{ record.date|date:"Y-m-d" }}</td>
+                    <td class="{% if record.status == 'present' %}status-present{% else %}status-absent{% endif %}">
+                        {{ record.status|capfirst }}
+                    </td>
+                    <td>
+                        {% if record.status == 'absent' %}
+                            {{ record.remarks|default:"Unapproved Absence" }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" style="text-align: center;">No attendance records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if leaves %}
+    <div class="section">
+        <div class="section-title">Leave History</div>
+        <table class="leave-history-table">
+            <thead>
+                <tr>
+                    <th>From Date</th>
+                    <th>To Date</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for leave in leaves %}
+                <tr>
+                    <td>{{ leave.from_date|date:"Y-m-d" }}</td>
+                    <td>{{ leave.to_date|date:"Y-m-d" }}</td>
+                    <td>{{ leave.reason }}</td>
+                    <td>{{ leave.status|capfirst }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        <p>This is a computer-generated document and does not require a physical signature.</p>
+    </div>
+</body>
+</html>

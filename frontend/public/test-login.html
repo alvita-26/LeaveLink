@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Admin Login Flow</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        #output { 
+            border: 1px solid #ccc; 
+            padding: 10px; 
+            margin-top: 20px; 
+            white-space: pre-wrap;
+            background: #f5f5f5;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Admin Login Flow Test</h1>
+    
+    <button onclick="testAdminLogin()">Step 1: Simulate Admin Login</button>
+    <button onclick="checkStorage()">Step 2: Check localStorage</button>
+    <button onclick="goToDashboard()">Step 3: Navigate to Dashboard</button>
+    <button onclick="clearStorage()">Clear All</button>
+    
+    <div id="output"></div>
+    
+    <script>
+        function log(msg) {
+            const output = document.getElementById('output');
+            const timestamp = new Date().toLocaleTimeString();
+            output.innerHTML += `[${timestamp}] ${msg}\n`;
+            console.log(msg);
+            output.scrollTop = output.scrollHeight;
+        }
+        
+        function testAdminLogin() {
+            document.getElementById('output').innerHTML = '';
+            log('🔵 Step 1: Simulating admin login...');
+            
+            const adminUser = {
+                id: 1,
+                email: 'admin123@gmail.com',
+                first_name: 'Admin',
+                last_name: 'User',
+                role: 'admin',
+            };
+            const adminToken = 'admin-token-12345';
+            
+            localStorage.setItem('user', JSON.stringify(adminUser));
+            localStorage.setItem('authToken', adminToken);
+            
+            const storedUser = localStorage.getItem('user');
+            const storedToken = localStorage.getItem('authToken');
+            
+            log('✅ localStorage.user set: ' + !!storedUser);
+            log('✅ localStorage.authToken set: ' + !!storedToken);
+            
+            if (storedUser) {
+                const parsed = JSON.parse(storedUser);
+                log('📊 Stored user data:');
+                log('   - id: ' + parsed.id);
+                log('   - email: ' + parsed.email);
+                log('   - role: ' + parsed.role);
+            }
+            
+            log('\n✅ Step 1 Complete! Click "Check localStorage" next');
+        }
+        
+        function checkStorage() {
+            log('\n🔵 Step 2: Checking current localStorage...');
+            
+            const user = localStorage.getItem('user');
+            const token = localStorage.getItem('authToken');
+            
+            if (!user || !token) {
+                log('❌ Missing data!');
+                log('   - user: ' + !!user);
+                log('   - token: ' + !!token);
+                return;
+            }
+            
+            const parsed = JSON.parse(user);
+            log('✅ Both user and token found:');
+            log('   - user.role = ' + parsed.role);
+            log('   - token starts with: ' + token.substring(0, 15) + '...');
+            
+            log('\n✅ Step 2 Complete! Click "Navigate to Dashboard" next');
+        }
+        
+        function goToDashboard() {
+            log('\n🔵 Step 3: Navigating to /admin/dashboard...');
+            log('⏳ Redirecting...');
+            setTimeout(() => {
+                window.location.href = '/admin/dashboard';
+            }, 500);
+        }
+        
+        function clearStorage() {
+            localStorage.removeItem('user');
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('student');
+            document.getElementById('output').innerHTML = '✅ Storage cleared\n';
+        }
+        
+        // Log initial state
+        window.addEventListener('load', () => {
+            log('Page loaded. Current localStorage state:');
+            const user = localStorage.getItem('user');
+            const token = localStorage.getItem('authToken');
+            log('user: ' + (user ? '✅ Present' : '❌ Missing'));
+            log('authToken: ' + (token ? '✅ Present' : '❌ Missing'));
+        });
+    </script>
+</body>
+</html>
